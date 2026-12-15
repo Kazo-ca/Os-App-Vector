@@ -102,7 +102,12 @@ public static class VectorFormats
     }
 
     private static CraftDocumentFormat Default(string extension, string mediaType) =>
-        new(extension, mediaType, IsDefault: true, IsCopy: false);
+        new(extension, mediaType, IsDefault: true, IsCopy: false)
+        {
+            // Document icon of the format (Kazo OS ADR 0293); the manifest keeps the first one of
+            // each media type, and the app declares those as assets.
+            Icon = $"icons/files/{extension.TrimStart('.')}.svg",
+        };
 
     private static CraftDocumentFormat OpenWith(string extension, string mediaType) =>
         new(extension, mediaType, IsDefault: false, IsCopy: false);

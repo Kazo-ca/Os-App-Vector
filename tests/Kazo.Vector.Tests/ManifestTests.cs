@@ -47,9 +47,26 @@ public sealed class ManifestTests
     public void The_icon_is_declared_as_the_app_icon()
     {
         Assert.Equal(["icons/app.svg"], _app.Icons);
-        AssetManifest icon = Assert.Single(_app.Assets);
+        AssetManifest icon = Assert.Single(_app.Assets, asset => asset.Role == "app-icon");
         Assert.Equal("icons/app.svg", icon.Path);
-        Assert.Equal("app-icon", icon.Role);
+    }
+
+    [Fact]
+    public void Every_default_format_has_a_declared_document_icon()
+    {
+        // Kazo OS ADR 0293: the File Explorer shows the handler's icon, an image the app declares.
+        FileHandler[] editable = [.. _app.FileHandlers.Where(handler => handler.Actions.Contains("edit"))];
+        Assert.NotEmpty(editable);
+        foreach (FileHandler handler in editable)
+        {
+            Assert.NotNull(handler.Icon);
+            AssetManifest asset = Assert.Single(_app.Assets, asset => asset.Path == handler.Icon);
+            Assert.Equal(AssetKind.Image, asset.Kind);
+            Assert.Equal("file-icon", asset.Role);
+            Assert.True(File.Exists(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "Kazo.Vector", "wwwroot", handler.Icon)), handler.Icon);
+        }
+
+        Assert.DoesNotContain(_app.FileHandlers, handler => !handler.Actions.Contains("edit") && handler.Icon is not null);
     }
 
     [Fact]

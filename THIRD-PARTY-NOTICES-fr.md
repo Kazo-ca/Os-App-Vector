@@ -4,7 +4,7 @@
 
 Kazo Vector est sous licence MIT ([LICENSE](LICENSE)). Son code C#, la page de son iframe
 (`src/Kazo.Vector/wwwroot/host/index.html`) et son icône (`src/Kazo.Vector/wwwroot/icons/app.svg`,
-`store/icon.png`) sont le travail de ce dépôt. Le proxy de l'iframe et le style de la page qu'il
+`store/icon.png`, icônes de document `src/Kazo.Vector/wwwroot/icons/files/`) sont le travail de ce dépôt. Le proxy de l'iframe et le style de la page qu'il
 utilise (`craft-proxy.js`, `craft-page.css`) appartiennent à Kazo OS (`Kazo.Os.AppSdk.Craft`, MIT).
 
 Il contient une œuvre de tiers, **VectorCraft**, qui apporte son propre matériel de tiers et les
