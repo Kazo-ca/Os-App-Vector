@@ -49,7 +49,7 @@ public sealed class VectorApp : AppDefinition
 
     /// <inheritdoc />
     /// <remarks>The tag that publishes to the Kazo OS Store must be v + this version.</remarks>
-    public override string Version => "0.2.3";
+    public override string Version => "0.2.4";
 
     /// <inheritdoc />
     /// <remarks>
@@ -97,10 +97,12 @@ public sealed class VectorApp : AppDefinition
     /// <inheritdoc />
     /// <remarks>
     /// Sizes are the outer size of the OS window (title bar included): 1280 × 820 by default
-    /// (decision 1); at least VectorCraft's desktop minimum (800 × 500) plus the frame. <see cref="WindowOptions.CanChangeScreen"/> is
-    /// <see langword="false"/>: moving the window to another screen moves its element into another
-    /// document, which reloads VectorCraft's iframe and loses the open documents (Kazo OS ADR 0263,
-    /// decision 3, issue #2).
+    /// (decision 1); at least VectorCraft's desktop minimum (800 × 500) plus the frame.
+    /// The window restarts to change screen (<see cref="WindowOptions.ScreenChange"/> is
+    /// <see cref="WindowScreenChange.Restart"/>, Kazo OS ADR 0295): another screen, or the computer's
+    /// desktop (ADR 0294), is another browser document, where VectorCraft's iframe would reload. Kazo OS
+    /// warns that unsaved work is lost, closes the app and starts it again there with its last
+    /// opened file. Needs Kazo OS 3.8.0.
     /// </remarks>
     public override WindowOptions? Window => new()
     {
@@ -108,7 +110,7 @@ public sealed class VectorApp : AppDefinition
         DefaultHeight = 820,
         MinWidth = ContentMinWidth + WindowChromeWidth,
         MinHeight = ContentMinHeight + WindowChromeHeight,
-        CanChangeScreen = false,
+        ScreenChange = WindowScreenChange.Restart,
     };
 
     // Borders and title bar of an OS window (the tallest title bar of the Kazo OS themes, 2.35rem).
