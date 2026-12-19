@@ -36,11 +36,13 @@ public sealed class ManifestTests
     }
 
     [Fact]
-    public void The_window_stays_on_its_screen_because_moving_it_reloads_VectorCraft()
+    public void The_window_restarts_to_change_screen_because_moving_it_reloads_VectorCraft()
     {
-        // Decision 3, Kazo OS ADR 0263, issue #2: another screen is another document, and the iframe reloads.
+        // Kazo OS ADR 0295: another screen or the computer's desktop is another document, where the
+        // iframe would reload, so Kazo OS warns, closes the app and starts it again there.
         WindowOptions window = Assert.IsType<WindowOptions>(_app.Window);
-        Assert.False(window.CanChangeScreen);
+        Assert.True(window.CanChangeScreen);
+        Assert.Equal(WindowScreenChange.Restart, window.ScreenChange);
     }
 
     [Fact]
