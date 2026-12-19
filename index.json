@@ -2,6 +2,11 @@
   "appId": "ca.kazo.vector",
   "versions": [
     {
+      "version": "0.2.4",
+      "path": "0.2.4/ca.kazo.vector-0.2.4.kazoapp",
+      "sha256": "fb5763dd4212b6d8d2e61e18c6123b63ca3cc976242835c63b16de317a85ab9c"
+    },
+    {
       "version": "0.2.4-beta.1",
       "path": "0.2.4-beta.1/ca.kazo.vector-0.2.4-beta.1.kazoapp",
       "sha256": "04cddedb16af6c824953ce1ed09e7226cd02e01b9e1ac22a88dbaf3e47f4b1e7"
